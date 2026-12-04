@@ -473,8 +473,10 @@ public class VoxLiteImeService extends InputMethodService {
         Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);
         intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
         intent.putExtra(RecognizerIntent.EXTRA_PARTIAL_RESULTS, true);
-        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 3);
-        intent.putExtra(RecognizerIntent.EXTRA_PREFER_OFFLINE, true);
+        intent.putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 5);
+        // Do not force offline mode: many Android 10 phones do not have
+        // Hindi/English offline speech packs installed. Let the installed
+        // recognition provider use its available recognition service.
 
         if (languageMode == MODE_HINDI) {
             intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, "hi-IN");
@@ -534,6 +536,10 @@ public class VoxLiteImeService extends InputMethodService {
             case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS: return "Microphone permission missing";
             case SpeechRecognizer.ERROR_RECOGNIZER_BUSY: return "Recognizer busy; try again";
             case SpeechRecognizer.ERROR_AUDIO: return "Microphone audio error";
+            case SpeechRecognizer.ERROR_CLIENT: return "Speech service stopped; tap mic again";
+            case SpeechRecognizer.ERROR_SERVER: return "Speech server error; check connection";
+            case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED: return "Language not supported by speech service";
+            case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE: return "Language pack unavailable";
             default: return "Speech error (" + error + ")";
         }
     }
