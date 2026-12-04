@@ -84,7 +84,7 @@ public class MainActivity extends Activity {
         page.addView(select, buttonParams());
 
         TextView note = new TextView(this);
-        note.setText("Speech recognition is provided by the speech service installed on your phone. VoxLite asks it to prefer offline recognition, but availability depends on that service and its installed language packs.");
+        note.setText("Voice typing uses the speech recognition service installed on your phone. Internet may be required unless that service has Hindi/English offline language packs installed. VoxLite does not include a large speech model.");
         note.setTextColor(0xFF727987);
         note.setTextSize(12);
         LinearLayout.LayoutParams noteParams = new LinearLayout.LayoutParams(-1, -2);
