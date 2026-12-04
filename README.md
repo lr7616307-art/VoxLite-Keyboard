@@ -2,7 +2,7 @@
 
 A lightweight Android input method for Hindi, English and Hinglish voice typing.
 
-## Included in v0.1
+## Included in v0.1.1
 
 - Selectable Android keyboard (IME), not a separate transcription screen.
 - English QWERTY layout with a number row.
