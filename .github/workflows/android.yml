@@ -8,6 +8,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: voxlite-android-build
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Build VoxLite Keyboard APK
