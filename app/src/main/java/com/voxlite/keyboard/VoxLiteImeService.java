@@ -74,7 +74,11 @@ public class VoxLiteImeService extends InputMethodService {
     }
 
     private void buildKeyboard() {
-        keyboardRoot = new LinearLayout(this);
+        if (keyboardRoot == null) {
+            keyboardRoot = new LinearLayout(this);
+        } else {
+            keyboardRoot.removeAllViews();
+        }
         keyboardRoot.setOrientation(LinearLayout.VERTICAL);
         keyboardRoot.setPadding(dp(4), dp(4), dp(4), dp(5));
         keyboardRoot.setBackgroundColor(0xFFF0F1F5);
@@ -97,7 +101,10 @@ public class VoxLiteImeService extends InputMethodService {
         addToolbarKey(row, "Copy", () -> copySelection());
         addToolbarKey(row, "Paste", () -> pasteClipboard());
         addToolbarKey(row, "Cut", () -> cutSelection());
-        addToolbarKey(row, "All", () -> performEditorAction(android.R.id.selectAll));
+        addToolbarKey(row, "All", () -> {
+            InputConnection connection = getCurrentInputConnection();
+            if (connection != null) connection.performContextMenuAction(android.R.id.selectAll);
+        });
         keyboardRoot.addView(row);
     }
 
@@ -129,6 +136,7 @@ public class VoxLiteImeService extends InputMethodService {
         micButton.setOnClickListener(v -> toggleListening());
 
         keyboardRoot.addView(row);
+        updateLanguageLabel();
     }
 
     private void buildEnglishLetters() {
@@ -167,7 +175,7 @@ public class VoxLiteImeService extends InputMethodService {
         LinearLayout matras = horizontalRow();
         String[] marks = {"ा","ि","ी","ु","ू","ृ","े","ै","ो","ौ","्","़"};
         for (String mark : marks) {
-            addActionKey(m matras, mark, 1f, 15, () -> insertText(mark));
+            addActionKey(matras, mark, 1f, 15, () -> insertText(mark));
         }
         keyboardRoot.addView(matras);
 
@@ -236,6 +244,8 @@ public class VoxLiteImeService extends InputMethodService {
             refreshKeyboard();
         } else if ("Space".equals(label) || "English".equals(label)) {
             insertText(" ");
+        } else if (languageMode != MODE_HINDI && label.matches("[a-zA-Z]")) {
+            insertLetter(label);
         } else {
             insertText(label);
         }
@@ -288,11 +298,6 @@ public class VoxLiteImeService extends InputMethodService {
         LinearLayout row = new LinearLayout(this);
         row.setOrientation(LinearLayout.HORIZONTAL);
         row.setGravity(Gravity.CENTER);
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(-1, -2);
-        params.topMargin = dp(2);
-        params.bottomMargin = dp(2);
-        keyboardRoot.addView(row, params);
-        keyboardRoot.removeView(row);
         return row;
     }
 
